@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transformer-from-scratch"
+version = "1.0.0"
+description = "Decoder-only transformer (GPT-style) language model from scratch in pure NumPy: multi-head causal self-attention, sinusoidal positional encoding, pre-norm residual blocks, GELU feed-forward, hand-written backpropagation and Adam, trained on a bundled synthetic character corpus with a trigram baseline. Fully offline, no PyTorch, no dataset download, no API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+scratchgpt = "scratchgpt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
